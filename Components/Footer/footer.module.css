@@ -1,0 +1,46 @@
+/* components/Footer.module.css */
+
+.topButton {
+  /* Positioning relative to the footer */
+  position: absolute;
+  top: 50%;
+  right: 60px; /* Adjust this value to change horizontal position */
+  transform: translateY(-50%);
+
+  /* Box Model & Flexbox Alignment */
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* Appearance and Typography */
+  background-color: transparent;
+  text-decoration: none;
+  color: #fff;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+
+  /* This creates the INNER border */
+  border: 1px solid #bda57f;
+  
+  transition: background-color 0.3s ease;
+}
+
+/* We use the ::before pseudo-element to create the OUTER border */
+.topButton::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  
+  /* This creates the OUTER border */
+  border: 1px solid #bda57f;
+}
+
+.topButton:hover {
+  background-color: rgba(189, 165, 127, 0.1);
+}

@@ -1,0 +1,31 @@
+/* Import the font directly from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+/* --- Animation --- */
+.marqueeTrack {
+  display: flex;
+  /* Adjust duration to control speed. 40s is a moderate pace. */
+  animation: scroll 20s linear infinite;
+  will-change: transform; /* Performance optimization */
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    /* Move by 50% of the total width for a seamless loop */
+    transform: translateX(-50%);
+  }
+}
+
+/* --- Font Styling --- */
+/* We define a class to apply our custom font */
+.scriptFont {
+  font-family: 'Great Vibes', cursive;
+}
+
+/* --- Optional: Pause on hover --- */
+.marqueeContainer:hover .marqueeTrack {
+  animation-play-state: paused;
+}

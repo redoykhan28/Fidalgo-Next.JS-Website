@@ -1,0 +1,26 @@
+.gridColumn {
+  /* Each column is a positioning context */
+  position: relative;
+}
+
+/* --- VERTICAL DIVIDERS (for Desktop) --- */
+@media (min-width: 1024px) { /* Corresponds to Tailwind's 'lg' breakpoint */
+  /* Target every column that is NOT the first one */
+  .gridColumn:not(:first-child)::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0; /* Positioned at the very left edge of the column */
+    width: 1px;
+    background-color: #8d7356; /* The divider color */
+  }
+}
+
+/* --- HORIZONTAL DIVIDERS (for Mobile) --- */
+@media (max-width: 1023px) { /* Targets screens smaller than 'lg' */
+  /* Target every column that is NOT the first one */
+  .gridColumn:not(:first-child) {
+    border-top: 1px solid #8d7356;
+  }
+}
