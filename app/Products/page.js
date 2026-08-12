@@ -1,49 +1,53 @@
-import Image from "next/image";
-import Link from "next/link";
+import { products } from "@/lib/products";
+import ProductCatalog from "@/Components/Products/ProductCatalog";
 
-const ProductArchive = async()=>{
+export const metadata = {
+  title: "Shop — Fidalgo Patisserie",
+  description:
+    "Browse our full collection of handcrafted pralines, tarts, mousses, and cakes. Order online with Cash on Delivery.",
+};
 
-    const res= await fetch ("http://localhost:3000/api/products", { cache: "no-store" });
-    const products = await res.json();
-    console.log(products)
-
-
-    return(
-
-        <>
-        <div className="text-center">
-
-            <h1>
-                 <h1 className="text-3xl font-light text-center pt-10 pb-12 text-white uppercase">menu</h1>
-            </h1>
-
-             <div className="grid grid-cols-4 px-2">
-        {products.map((product) => (
-          <div key={product.id} className="p-5 text-center border-1 border-[#8D7356]">
-            <div className="flex justify-between align-middle">
-              <div className="text-left">
-                <h2 className="text-lg font-bold text-[#d5d8ce] uppercase">{product.title}</h2>
-                <Link href={`Products/${product.id}`} className="text-[12px] text-[#d5d8ce] uppercase pb-0.5 border-b-1 border-[#8D7356]">Add to Cart</Link>
-              </div>
-              <p className="text-sm my-2 text-[#d5d8ce]">${product.price.toFixed(2)}</p>
-            </div>
-            <Image
-              src={product.image}
-              alt={product.title}
-              width={400}
-              height={400}
-              className="mx-auto mb-4"
-            />
-            <p className="text-sm text-gray-300 mb-3 text-start">{product.description}</p>
-          </div>
-        ))}
+const ProductArchive = () => {
+  return (
+    <div className="bg-[#1A2D1F] min-h-screen text-white">
+      {/* Page Hero */}
+      <div className="relative border-b border-[#8d7356]/40 py-20 px-6 text-center">
+        <p className="text-xs uppercase tracking-[0.4em] text-[#bba179] mb-4">
+          ◊ Fidalgo Patisserie ◊
+        </p>
+        <h1 className="text-4xl md:text-6xl font-normal uppercase tracking-[0.25em] text-white mb-6">
+          Our Shop
+        </h1>
+        <p className="text-sm text-white/50 max-w-lg mx-auto leading-loose">
+          Every item is handcrafted daily using time-honoured recipes and the
+          finest seasonal ingredients. Discover your next favourite indulgence.
+        </p>
       </div>
-            
-        </div>        
-        </>
-    )
 
-}
+      <ProductCatalog products={products} />
 
+      {/* Bottom CTA */}
+      <div className="text-center py-20 px-4 border-t border-[#8d7356]/30">
+        <p className="text-xs uppercase tracking-[0.3em] text-[#bba179] mb-4">
+          ◊ Bespoke Orders ◊
+        </p>
+        <h3 className="text-2xl md:text-3xl font-normal uppercase tracking-widest text-white mb-6">
+          Need Something Custom?
+        </h3>
+        <p className="text-sm text-white/50 max-w-md mx-auto mb-8 leading-loose">
+          We craft bespoke celebration cakes, wedding confections, and gift
+          boxes. Contact us to discuss your vision.
+        </p>
+        <a
+          href="mailto:fidalgo@example.com"
+          id="contact-email-btn"
+          className="inline-block text-[11px] uppercase tracking-[0.3em] border border-[#bba179] text-[#bba179] px-8 py-3 hover:bg-[#bba179] hover:text-[#1A2D1F] transition-all duration-300"
+        >
+          Get in Touch
+        </a>
+      </div>
+    </div>
+  );
+};
 
 export default ProductArchive;

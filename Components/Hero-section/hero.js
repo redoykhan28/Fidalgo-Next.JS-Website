@@ -1,21 +1,25 @@
+import Image from 'next/image';
+
 export default function HeroSection() {
   return (
     <section className="relative w-[98%] mx-auto h-[70vh] flex overflow-hidden bg-[#1b2b1f]">
       {/* Left Image */}
-      <div className="w-1/2 h-full">
-        <img
-          src="assets/images/h6-img1.jpg" // Replace with your image path
+      <div className="relative w-1/2 h-full">
+        <Image
+          src="/assets/images/h6-img1.jpg" // Replace with your image path
           alt="Left Image"
-          className="w-full h-full object-cover"
+          fill
+          className="object-cover"
         />
       </div>
 
       {/* Right Image */}
-      <div className="w-1/2 h-full">
-        <img
-          src="assets/images/h6-img2.jpg" // Replace with your image path
+      <div className="relative w-1/2 h-full">
+        <Image
+          src="/assets/images/h6-img2.jpg" // Replace with your image path
           alt="Right Image"
-          className="w-full h-full object-cover"
+          fill
+          className="object-cover"
         />
       </div>
 

@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #1A2D1F;
+  --foreground: #d5d8ce;
 }
 
 @theme inline {
@@ -12,22 +12,49 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
-body{
+html {
+  scroll-behavior: auto !important;
+}
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+body {
   box-sizing: border-box;
   background-color: #1A2D1F;
+  overflow-x: hidden;
 }
 
 p,
 li,
-a {
+a,
+span,
+label,
+input,
+textarea {
   font-family: var(--font-jost), "Helvetica Neue", sans-serif;
+}
+
+button {
+  font-family: var(--font-jost), "Helvetica Neue", sans-serif;
+  cursor: pointer;
 }
 
 h1,
@@ -39,3 +66,29 @@ h6 {
   font-family: var(--font-cardo), Georgia, serif;
 }
 
+/* Smooth image rendering */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 1px solid #bba179;
+  outline-offset: 2px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #16261a;
+}
+::-webkit-scrollbar-thumb {
+  background: #8d7356;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #bba179;
+}
